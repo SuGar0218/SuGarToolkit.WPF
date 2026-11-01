@@ -28,6 +28,7 @@ public class SystemCaptionButtons
         }
         ExecuteOnceAfterSourceInitialized(window, () =>
         {
+            nint handle = RetrieveWindowHandle(window);
             Win32SystemCaptionButtons.SetCanMinimize(handle, can);
         });
     }
@@ -54,6 +55,7 @@ public class SystemCaptionButtons
         }
         ExecuteOnceAfterSourceInitialized(window, () =>
         {
+            nint handle = RetrieveWindowHandle(window);
             Win32SystemCaptionButtons.SetCanMaximize(handle, can);
         });
     }
@@ -80,6 +82,7 @@ public class SystemCaptionButtons
         }
         ExecuteOnceAfterSourceInitialized(window, () =>
         {
+            nint handle = RetrieveWindowHandle(window);
             Win32SystemCaptionButtons.SetIsVisible(handle, visible);
         });
     }
