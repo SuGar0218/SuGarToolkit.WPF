@@ -71,8 +71,8 @@ public partial class MainWindow : Window
         new SampleDwmAttributesChromedWindow().Show();
     }
 
-    private void OnShowNonClientRegionWindowClick(object sender, RoutedEventArgs e)
+    private void OnShowNonClientAreaWindowClick(object sender, RoutedEventArgs e)
     {
-        new SampleCustomNonClientRegionWindow().Show();
+        new SampleCustomNonClientAreaWindow().Show();
     }
 }

@@ -6,7 +6,7 @@ using Windows.Win32;
 using Windows.Win32.Foundation;
 using Windows.Win32.UI.WindowsAndMessaging;
 
-namespace SuGarToolkit.WPF.Controls.WindowNonClientRegion;
+namespace SuGarToolkit.WPF.Controls.WindowNonClientArea;
 
 /// <summary>
 /// Handles window messages about non-client region.
@@ -67,7 +67,7 @@ internal sealed partial class NonClientHitTestHandler
                 {
                     handled = true;
                     _nonClientElementStateController.MouseOverElement = mouseOverElement;
-                    return (nint)NonClientRegion.GetKind(mouseOverElement);
+                    return (nint)NonClientArea.GetKind(mouseOverElement);
                 }
                 else
                 {
@@ -93,7 +93,7 @@ internal sealed partial class NonClientHitTestHandler
                 {
                     handled = IsCaptionButton(mouseOverElement);
                     _nonClientElementStateController.MouseDown();
-                    if (NonClientRegion.GetKind(mouseOverElement) == NonClientRegionKind.SystemMenu)
+                    if (NonClientArea.GetKind(mouseOverElement) == NonClientAreaKind.SystemMenu)
                     {
                         // Although we returned NonClientRegionKind.SystemMenu, it does not show system menu.
                         // But if show system menu in this way, double click will not close the window.
@@ -140,7 +140,7 @@ internal sealed partial class NonClientHitTestHandler
         Point pointerWindowPosition = _window.PointFromScreen(pointerScreenPosition);
         if (_window.InputHitTest(pointerWindowPosition) is DependencyObject hit)
         {
-            return _nonClientElements.FirstOrDefault(element => NonClientRegion.GetKind(element) != NonClientRegionKind.Client && (element == hit || element.IsAncestorOf(hit)));
+            return _nonClientElements.FirstOrDefault(element => NonClientArea.GetKind(element) != NonClientAreaKind.Client && (element == hit || element.IsAncestorOf(hit)));
         }
         return null;
     }
@@ -151,11 +151,11 @@ internal sealed partial class NonClientHitTestHandler
     /// </summary>
     private static bool IsCaptionButton(FrameworkElement frameworkElement)
     {
-        NonClientRegionKind kind = NonClientRegion.GetKind(frameworkElement);
-        return kind == NonClientRegionKind.MinimizeButton
-            || kind == NonClientRegionKind.MaximizeButton
-            || kind == NonClientRegionKind.CloseButton
-            || kind == NonClientRegionKind.HelpButton;
+        NonClientAreaKind kind = NonClientArea.GetKind(frameworkElement);
+        return kind == NonClientAreaKind.MinimizeButton
+            || kind == NonClientAreaKind.MaximizeButton
+            || kind == NonClientAreaKind.CloseButton
+            || kind == NonClientAreaKind.HelpButton;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

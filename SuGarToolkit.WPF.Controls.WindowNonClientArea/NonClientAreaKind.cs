@@ -1,11 +1,11 @@
-﻿namespace SuGarToolkit.WPF.Controls.WindowNonClientRegion;
+﻿namespace SuGarToolkit.WPF.Controls.WindowNonClientArea;
 
 /// <summary>
 /// Return values of the WM_NCHITTEST window message handler.
 /// <br/>
 /// <a href="https://learn.microsoft.com/en-us/windows/win32/inputdev/wm-nchittest" />
 /// </summary>
-public enum NonClientRegionKind
+public enum NonClientAreaKind
 {
     /// <summary>
     /// HTNOWHERE

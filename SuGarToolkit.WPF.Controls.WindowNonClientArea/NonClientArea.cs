@@ -2,18 +2,18 @@
 using System.Runtime.CompilerServices;
 using System.Windows;
 
-namespace SuGarToolkit.WPF.Controls.WindowNonClientRegion;
+namespace SuGarToolkit.WPF.Controls.WindowNonClientArea;
 
-public sealed partial class NonClientRegion
+public sealed partial class NonClientArea
 {
-    public const NonClientRegionKind DefaultKind = NonClientRegionKind.Client;
+    public const NonClientAreaKind DefaultKind = NonClientAreaKind.Client;
 
-    public static NonClientRegionKind GetKind(FrameworkElement target) => (NonClientRegionKind)target.GetValue(KindProperty);
-    public static void SetKind(FrameworkElement target, NonClientRegionKind value) => target.SetValue(KindProperty, value);
+    public static NonClientAreaKind GetKind(FrameworkElement target) => (NonClientAreaKind)target.GetValue(KindProperty);
+    public static void SetKind(FrameworkElement target, NonClientAreaKind value) => target.SetValue(KindProperty, value);
 
     /// <summary>
     /// The kind of non-client region, corresponding to the return value of the WM_NCHITTEST window message handler.
-    /// The default value is <see cref="NonClientRegionKind.Client"/>, which indicates that the region is normal client area.
+    /// The default value is <see cref="NonClientAreaKind.Client"/>, which indicates that the region is normal client area.
     /// <br/>
     /// <a href="https://learn.microsoft.com/en-us/windows/win32/inputdev/wm-nchittest" />
     /// </summary>
@@ -23,8 +23,8 @@ public sealed partial class NonClientRegion
     /// </remarks>
     public static readonly DependencyProperty KindProperty = DependencyProperty.RegisterAttached(
         "Kind",
-        typeof(NonClientRegionKind),
-        typeof(NonClientRegion),
+        typeof(NonClientAreaKind),
+        typeof(NonClientArea),
         new FrameworkPropertyMetadata(
             DefaultKind,
             FrameworkPropertyMetadataOptions.Inherits | FrameworkPropertyMetadataOptions.SubPropertiesDoNotAffectRender,
@@ -33,7 +33,7 @@ public sealed partial class NonClientRegion
 
     private static async void OnKindChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        NonClientRegionKind kind = (NonClientRegionKind)e.NewValue;
+        NonClientAreaKind kind = (NonClientAreaKind)e.NewValue;
         FrameworkElement target = (FrameworkElement)d;
         if (kind == DefaultKind)
         {
@@ -51,7 +51,7 @@ public sealed partial class NonClientRegion
     public static readonly DependencyProperty IsMouseOverProperty = DependencyProperty.RegisterAttached(
         "IsMouseOver",
         typeof(bool),
-        typeof(NonClientRegion),
+        typeof(NonClientArea),
         new PropertyMetadata(default(bool))
     );
 
@@ -61,7 +61,7 @@ public sealed partial class NonClientRegion
     public static readonly DependencyProperty IsPressedProperty = DependencyProperty.RegisterAttached(
         "IsPressed",
         typeof(bool),
-        typeof(NonClientRegion),
+        typeof(NonClientArea),
         new PropertyMetadata(default(bool))
     );
 

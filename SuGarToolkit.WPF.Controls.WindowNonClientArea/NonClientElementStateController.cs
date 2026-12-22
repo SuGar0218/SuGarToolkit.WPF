@@ -2,7 +2,7 @@
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 
-namespace SuGarToolkit.WPF.Controls.WindowNonClientRegion;
+namespace SuGarToolkit.WPF.Controls.WindowNonClientArea;
 
 internal class NonClientElementStateController
 {
@@ -16,13 +16,13 @@ internal class NonClientElementStateController
 
             if (field is not null)
             {
-                NonClientRegion.SetIsPressed(field, false);
-                NonClientRegion.SetIsMouseOver(field, false);
+                NonClientArea.SetIsPressed(field, false);
+                NonClientArea.SetIsMouseOver(field, false);
             }
             field = value;
             if (field is not null)
             {
-                NonClientRegion.SetIsMouseOver(field, true);
+                NonClientArea.SetIsMouseOver(field, true);
             }
             _pressedElement = null;
         }
@@ -33,7 +33,7 @@ internal class NonClientElementStateController
         if (MouseOverElement is null)
             return;
 
-        NonClientRegion.SetIsPressed(MouseOverElement, true);
+        NonClientArea.SetIsPressed(MouseOverElement, true);
         _pressedElement = MouseOverElement;
     }
 
@@ -42,7 +42,7 @@ internal class NonClientElementStateController
         if (MouseOverElement is null)
             return;
 
-        NonClientRegion.SetIsPressed(MouseOverElement, false);
+        NonClientArea.SetIsPressed(MouseOverElement, false);
         if (_pressedElement == MouseOverElement && _pressedElement is ButtonBase button)
         {
             button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));

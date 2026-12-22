@@ -1,11 +1,10 @@
 ﻿using System.Windows;
-using System.Windows.Input;
 
 namespace SuGarToolkit.WPF.GalleryApp;
 
-public partial class SampleCustomNonClientRegionWindow : Window
+public partial class SampleCustomNonClientAreaWindow : Window
 {
-    public SampleCustomNonClientRegionWindow()
+    public SampleCustomNonClientAreaWindow()
     {
         InitializeComponent();
     }
